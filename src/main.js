@@ -1,12 +1,13 @@
 import { blogPosts } from "./data.js";
 
 const blogSection = document.getElementById('blog-section')
+const viewMoreBtn = document.getElementById('view-more')
 
+let visibleCount = 6
 
-
-function getBlogPosts(){
-  let htmlPost = blogPosts.map(function(post){
-    `
+function renderBlog(){
+  const htmlPost = blogPosts.slice(0, visibleCount).map(function(post){
+    return `
         <div class="blog" id="blog">
             <img src="${post.image}" alt="">
             <p class="blog-date">${post.date}</p>
@@ -14,15 +15,17 @@ function getBlogPosts(){
             <p>${post.preview}</p>
           </div>
       `
-  })
-  return htmlPost
+  }).join('')
+
+  viewMoreBtn.style.display = visibleCount < blogPosts.length ? 'block' : 'none'
+
+  blogSection.innerHTML = htmlPost
 }
 
-console.log(typeof getBlogPosts())
-
-function renderBlog(){
-  return blog.innerHTML 
-}
+viewMoreBtn.addEventListener('click', function(){
+  visibleCount += 3;
+  renderBlog()
+})
 
 renderBlog()
 
