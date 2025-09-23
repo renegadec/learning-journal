@@ -1,0 +1,145 @@
+body {
+  margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+}
+
+.container {
+  max-width: 1085px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* site header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1085px;
+  height: 83px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  padding: 24px 0;
+  margin-left: 30px;
+}
+
+.site-logo img {
+  height: 34.25px;
+}
+
+.site-logo p {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 108%;
+  margin-left: 5px;
+}
+
+nav {
+  margin-right: 30px;
+}
+
+nav a {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 100%;
+  color: #090909;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-left: 20px;
+}
+
+
+
+/* hero section */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  align-content: end;
+  background-image: url("/src/images/blog-image-hero.png");
+  background-size: cover;
+  min-height: 488px;
+  color: #FFFFFF;
+  gap: .5rem;
+  padding-bottom: 3rem;
+}
+
+.hero > * {
+  grid-column: 1;
+  padding-left: 4rem;
+  margin: 0;
+  width: 70%;
+}
+
+/* .hero > *:not(:last-child) {
+  margin-bottom: 0.5rem;
+} */
+
+.hero p:first-child {
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* blog section */
+
+.blog-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 979px;
+  height: 393px;
+  border-radius: 3px;
+  gap: 1.6rem;
+  margin: 3rem auto;
+
+}
+
+.blog {
+  max-width: 309px;
+  height: 393px;
+  width: 100%;
+}
+
+.blog-date {
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #000000;
+  margin: 5px 0;
+}
+
+.blog h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 108%;
+  margin: 10px 0;
+  color: #141414;
+}
+
+.blog p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 125%;
+  color: #505050;
+}
+
+
+
+
+

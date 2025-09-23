@@ -1,0 +1,12 @@
+# Build outputs (if you export or bundle manually)
+/dist/
+/build/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# OS-specific
+.DS_Store
+Thumbs.db
