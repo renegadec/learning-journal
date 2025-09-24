@@ -6,9 +6,13 @@ body {
 .container {
   display: flex;
   flex-direction: column;
-  max-width: 1085px;
+  max-width: 414px;
   width: 100%;
   margin: 0 auto;
+}
+
+.blog-container {
+
 }
 
 /* site header */
@@ -71,25 +75,30 @@ nav a {
   padding-bottom: 1rem;
 }
 
-.hero > * {
+.hero a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero a > * {
   grid-column: 1;
   padding-left: 1.25rem;
   margin: 0;
   width: 80%;
 }
 
-.hero p:first-child {
+.date {
   font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
 }
 
-.hero h1 {
+.hero a h1 {
   font-size: 2rem;
   font-weight: 700;
 }
 
-.hero p {
+.hero a p {
   font-size: 1rem;
   font-weight: 400;
 }
@@ -139,6 +148,10 @@ nav a {
   color: #505050;
 }
 
+.blog-img {
+  width: 100%;
+}
+
 .container button {
   font-size: 0.886rem;
   font-weight: 700;
@@ -175,6 +188,25 @@ footer p:not(:first-child) {
 /* === MEDIA QUERIES === */
 
 @media(min-width: 870px) {
+  .container {
+    max-width: 1085px;
+  }
+
+  .blog-main-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-main-container > * {
+    margin: 0 auto;
+  }
+
+  .blog-container {
+    max-width: 844px;
+    
+    align-items: left;
+  }
+
   header {
     max-width: 1085px;
     height: 83px;
@@ -209,15 +241,15 @@ footer p:not(:first-child) {
     padding-bottom: 3rem;
   }
 
-  .hero > * {
+  .hero a > * {
     width: 70%;
   }
 
-  .hero p:first-child {
+  .date {
     font-size: 1rem;
   }
 
-  .hero h1 {
+  .hero a h1 {
     font-size: 2.5rem;
   }
 
@@ -228,6 +260,10 @@ footer p:not(:first-child) {
     border-radius: 3px;
     gap: 1.6rem;
     margin: 3rem auto;
+  }
+
+  .blog-img {
+    width: 100%;
   }
 
   footer p:first-child {

@@ -1,13 +1,14 @@
 import { blogPosts } from "./data.js";
 
 const blogSection = document.getElementById('blog-section')
+const recentBlogs = document.getElementById('recent-blogs')
 const viewMoreBtn = document.getElementById('view-more')
+
 
 let visibleCount = 6
 
-function renderBlog(){
-  const htmlPost = blogPosts.slice(0, visibleCount).map(function(post){
-    return `
+function createPostHtml(post){
+  return `
         <div class="blog" id="blog">
             <img src="${post.image}" alt="">
             <p class="blog-date">${post.date}</p>
@@ -15,19 +16,41 @@ function renderBlog(){
             <p>${post.preview}</p>
           </div>
       `
-  }).join('')
+}
 
-  viewMoreBtn.style.display = visibleCount < blogPosts.length ? 'block' : 'none'
+function renderBlogList(){
+  if (!blogSection) return
+
+  const htmlPost = blogPosts
+    .slice(0, visibleCount)
+    .map(createPostHtml)
+    .join('')
+
+  if (viewMoreBtn){
+    viewMoreBtn.style.display = visibleCount < blogPosts.length ? 'block' : 'none'
+  }
 
   blogSection.innerHTML = htmlPost
 }
 
-viewMoreBtn.addEventListener('click', function(){
-  visibleCount += 3;
-  renderBlog()
-})
+function renderRecentBlogs(){
+  if (!recentBlogs) return
 
-renderBlog()
+  const htmlRecent = blogPosts
+    .slice(0, 3)
+    .map(createPostHtml)
+    .join('')
 
+  recentBlogs.innerHTML = htmlRecent
+}
 
+if (viewMoreBtn){
+  viewMoreBtn.addEventListener('click', function(){
+    visibleCount += 3;
+    renderBlogList()
+  })
+}
+
+renderBlogList()
+renderRecentBlogs()
 
