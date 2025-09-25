@@ -3,6 +3,7 @@ import { blogPosts } from "./data.js";
 const blogSection = document.getElementById('blog-section')
 const recentBlogs = document.getElementById('recent-blogs')
 const viewMoreBtn = document.getElementById('view-more')
+const aboutRecentBlogs = document.getElementById('recent-blogs-about')
 
 
 let visibleCount = 6
@@ -44,6 +45,19 @@ function renderRecentBlogs(){
   recentBlogs.innerHTML = htmlRecent
 }
 
+function renderAboutRecentBlogs(){
+  if (!aboutRecentBlogs) return
+
+  const htmlRecent = blogPosts
+    .slice(0, 3)
+    .map(createPostHtml)
+    .join('')
+
+  aboutRecentBlogs.innerHTML = htmlRecent
+}
+
+
+
 if (viewMoreBtn){
   viewMoreBtn.addEventListener('click', function(){
     visibleCount += 3;
@@ -53,4 +67,5 @@ if (viewMoreBtn){
 
 renderBlogList()
 renderRecentBlogs()
+renderAboutRecentBlogs()
 
